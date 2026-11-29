@@ -21,7 +21,7 @@ with mlflow.start_run():
 
     mlflow.log_param("n_estimators", n_estimators)
     mlflow.log_metric("accuracy", acc)
-    mlflow.sklearn.log_model(model, "model")
+    mlflow.log_artifact("model.pkl")
 
     joblib.dump(model, "model.pkl")
     print(f"SUCCESS! Model trained with accuracy: {acc:.2f}")
